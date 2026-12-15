@@ -4,54 +4,90 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  isolation: isolate;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 75% 20%, #17275a 0%, transparent 42%),
-    radial-gradient(ellipse at 10% 85%, #102d42 0%, transparent 45%),
-    #080d1b;
+    radial-gradient(ellipse at 52% 48%, rgba(24, 48, 105, 0.35), transparent 48%),
+    radial-gradient(ellipse at 85% 12%, rgba(44, 65, 158, 0.3), transparent 43%),
+    radial-gradient(ellipse at 8% 90%, rgba(0, 116, 128, 0.19), transparent 42%),
+    linear-gradient(135deg, #070b18 0%, #0a1227 48%, #080d1b 100%);
 }
 
 .medical-canvas {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.9;
+  opacity: 0.96;
 }
 
 .background-glow {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  z-index: 1;
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.16;
-  animation: glowFloat 12s ease-in-out infinite alternate;
+  filter: blur(110px);
+  opacity: 0.17;
+  will-change: transform;
+  animation: glowFloat 18s ease-in-out infinite alternate;
 }
 
 .glow-one {
-  top: 5%;
-  right: 8%;
-  background: #5865ff;
+  top: -15%;
+  right: 2%;
+  background: #526aff;
 }
 
 .glow-two {
-  bottom: 0;
-  left: 8%;
-  background: #00c9c0;
-  animation-delay: -5s;
+  bottom: -22%;
+  left: 1%;
+  background: #00c8c0;
+  animation-delay: -8s;
+  animation-duration: 22s;
+}
+
+.glow-three {
+  top: 36%;
+  left: 38%;
+  width: 340px;
+  height: 340px;
+  background: #3155bb;
+  opacity: 0.1;
+  animation-delay: -12s;
+  animation-duration: 25s;
+}
+
+.background-vignette {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(3, 7, 18, 0.25) 100%),
+    linear-gradient(90deg, rgba(5, 10, 24, 0.16), transparent 35%, transparent 65%, rgba(5, 10, 24, 0.16));
 }
 
 .background-grid {
   position: absolute;
+  z-index: 4;
   inset: 0;
-  opacity: 0.12;
+  opacity: 0.105;
   background-image:
-    linear-gradient(rgba(151, 170, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(151, 170, 255, 0.12) 1px, transparent 1px);
-  background-size: 55px 55px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+    linear-gradient(rgba(137, 164, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(137, 164, 255, 0.13) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 78%);
+}
+
+.background-noise {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 .webgl-failed {
@@ -59,11 +95,33 @@
 }
 
 @keyframes glowFloat {
-  from {
-    transform: translate3d(-20px, -15px, 0) scale(0.9);
+  0% {
+    transform: translate3d(-18px, -12px, 0) scale(0.94);
   }
-  to {
-    transform: translate3d(35px, 25px, 0) scale(1.12);
+
+  50% {
+    transform: translate3d(12px, 18px, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(30px, -8px, 0) scale(1.1);
+  }
+}
+
+@media (max-width: 700px) {
+  .background-glow {
+    width: 300px;
+    height: 300px;
+    filter: blur(85px);
+  }
+
+  .glow-three {
+    display: none;
+  }
+
+  .background-grid {
+    background-size: 42px 42px;
+    opacity: 0.075;
   }
 }
 
@@ -71,4 +129,40 @@
   .background-glow {
     animation: none;
   }
+}
+
+/* Premium soft-focus background - balanced visibility */
+
+.medical-canvas {
+  opacity: 0.62;
+  filter: blur(0.9px);
+}
+
+.background-glow {
+  opacity: 0.15;
+  filter: blur(125px);
+}
+
+.glow-three {
+  opacity: 0.08;
+}
+
+.background-grid {
+  opacity: 0.055;
+}
+
+.background-vignette {
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(3, 7, 18, 0.24) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(5, 10, 24, 0.18),
+      transparent 35%,
+      transparent 65%,
+      rgba(5, 10, 24, 0.18)
+    );
 }

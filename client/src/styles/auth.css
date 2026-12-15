@@ -291,3 +291,15 @@
   color: inherit;
   font-size: inherit;
 }
+
+/* Login page footer spacing */
+
+.auth-page {
+  min-height: calc(100vh - 68px);
+}
+
+@media (max-width: 850px) {
+  .auth-form-section {
+    min-height: calc(100vh - 68px);
+  }
+}

@@ -363,3 +363,15 @@
     padding: 23px 16px 40px;
   }
 }
+
+/* Footer layout integration */
+
+.main-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  min-height: 0;
+}

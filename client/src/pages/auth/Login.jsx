@@ -5,6 +5,8 @@ import { Activity, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import "../../styles/auth.css";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
+import Footer from "../../components/common/Footer";
+
 export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -37,6 +39,7 @@ export default function Login() {
   };
 
   return (
+    <>
     <main className="auth-page">
       <section className="auth-brand">
         <div className="brand-logo">
@@ -139,6 +142,8 @@ export default function Login() {
           </p>
         </div>
       </section>
-    </main>
+       </main>
+    <Footer />
+  </>
   );
 }

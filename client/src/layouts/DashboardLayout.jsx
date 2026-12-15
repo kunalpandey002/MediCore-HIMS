@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "../styles/layout.css";
-
+import Footer from "../components/common/Footer";
 const navigation = [
   {
     title: "OVERVIEW",
@@ -168,6 +168,11 @@ export default function DashboardLayout() {
         <section className="page-content">
           <Outlet />
         </section>
+        <section className="page-content">
+  <Outlet />
+</section>
+
+<Footer />
       </main>
     </div>
   );

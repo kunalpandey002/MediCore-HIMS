@@ -1,20 +1,38 @@
 
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
 import AppRoutes from "./routes/AppRoutes";
 import MedicalBackground from "./components/common/MedicalBackground";
 import LoadingScreen from "./components/common/LoadingScreen";
 import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const { loading } = useAuth();
+  const { user, authActionLoading, finishAuthTransition } = useAuth();
+  const location = useLocation();
 
-  if (loading) {
-    return <LoadingScreen />;
-  }
+  useEffect(() => {
+    if (
+      user &&
+      location.pathname === "/dashboard" &&
+      authActionLoading
+    ) {
+      finishAuthTransition();
+    }
+  }, [
+    user,
+    location.pathname,
+    authActionLoading,
+    finishAuthTransition
+  ]);
 
   return (
     <>
       <MedicalBackground />
+
       <AppRoutes />
+
+      {authActionLoading && <LoadingScreen />}
     </>
   );
 }

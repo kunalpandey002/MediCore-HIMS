@@ -319,3 +319,27 @@
 .auth-layout .medicore-footer {
   flex-shrink: 0;
 }
+
+/* Smooth fade-in animation for auth page */
+
+.auth-page {
+  animation: authFadeIn 0.7s ease-out both;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page {
+    animation: none;
+  }
+}

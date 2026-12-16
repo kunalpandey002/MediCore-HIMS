@@ -369,9 +369,18 @@
 .main-panel {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 .page-content {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: calc(100vh - 78px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .page-content {
+    min-height: calc(100vh - 68px);
+  }
 }

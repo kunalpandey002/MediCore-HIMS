@@ -303,3 +303,19 @@
     min-height: calc(100vh - 68px);
   }
 }
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+.auth-page {
+  flex: 1;
+  min-height: 0;
+}
+
+.auth-layout .medicore-footer {
+  flex-shrink: 0;
+}

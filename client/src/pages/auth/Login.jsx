@@ -39,111 +39,112 @@ export default function Login() {
   };
 
   return (
-    <>
-    <main className="auth-page">
-      <section className="auth-brand">
-        <div className="brand-logo">
-          <Activity size={32} />
-        </div>
-
-        <h1>MediCore</h1>
-        <p>Hospital Information Management System</p>
-
-        <div className="brand-message">
-          <h2>Smarter Healthcare Management.</h2>
-          <p>
-            One connected platform for patients, doctors,
-            appointments and hospital operations.
-          </p>
-        </div>
-
-        <span className="brand-footer">
-          © 2026 MediCore HIMS
-        </span>
-      </section>
-
-      <section className="auth-form-section">
-        <div className="auth-card">
-          <div className="mobile-brand">
-            <Activity size={27} />
-            <span>MediCore</span>
+    <div className="auth-layout">
+      <main className="auth-page">
+        <section className="auth-brand">
+          <div className="brand-logo">
+            <Activity size={32} />
           </div>
 
-          <span className="auth-eyebrow">WELCOME BACK</span>
-          <h2>Sign in to your account</h2>
-          <p className="auth-subtitle">
-            Enter your credentials to access your workspace.
-          </p>
+          <h1>MediCore</h1>
+          <p>Hospital Information Management System</p>
 
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="email">Email Address</label>
+          <div className="brand-message">
+            <h2>Smarter Healthcare Management.</h2>
+            <p>
+              One connected platform for patients, doctors,
+              appointments and hospital operations.
+            </p>
+          </div>
 
-            <div className="auth-input">
-              <Mail size={19} />
-              <input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+          <span className="brand-footer">
+            © {new Date().getFullYear()} MediCore HIMS
+          </span>
+        </section>
+
+        <section className="auth-form-section">
+          <div className="auth-card">
+            <div className="mobile-brand">
+              <Activity size={27} />
+              <span>MediCore</span>
             </div>
 
-            <label htmlFor="password">Password</label>
+            <span className="auth-eyebrow">WELCOME BACK</span>
+            <h2>Sign in to your account</h2>
+            <p className="auth-subtitle">
+              Enter your credentials to access your workspace.
+            </p>
 
-            <div className="auth-input">
-              <Lock size={19} />
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+            <form onSubmit={handleSubmit}>
+              <label htmlFor="email">Email Address</label>
+
+              <div className="auth-input">
+                <Mail size={19} />
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <label htmlFor="password">Password</label>
+
+              <div className="auth-input">
+                <Lock size={19} />
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+
+              {error && (
+                <div className="auth-error" role="alert">
+                  {error}
+                </div>
+              )}
 
               <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="login-button"
+                type="submit"
+                disabled={loading}
               >
-                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                {loading ? (
+                  <LoadingSpinner
+                    label="Signing in..."
+                    size="small"
+                    className="login-button-spinner"
+                  />
+                ) : (
+                  "Sign In"
+                )}
               </button>
-            </div>
+            </form>
 
-            {error && (
-              <div className="auth-error" role="alert">
-                {error}
-              </div>
-            )}
+            <p className="auth-security">
+              <Lock size={14} />
+              Secure access for authorized hospital staff
+            </p>
+          </div>
+        </section>
+      </main>
 
-            <button
-              className="login-button"
-              type="submit"
-              disabled={loading}
-            >
-             {loading ? (
-  <LoadingSpinner
-    label="Signing in..."
-    size="small"
-    className="login-button-spinner"
-  />
-) : (
-  "Sign In"
-)}
-            </button>
-          </form>
-
-          <p className="auth-security">
-            <Lock size={14} />
-            Secure access for authorized hospital staff
-          </p>
-        </div>
-      </section>
-       </main>
-    <Footer />
-  </>
+      <Footer />
+    </div>
   );
 }

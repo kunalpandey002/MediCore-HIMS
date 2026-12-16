@@ -165,10 +165,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <section className="page-content">
-          <Outlet />
-        </section>
-        <section className="page-content">
+ <section className="page-content">
   <Outlet />
 </section>
 

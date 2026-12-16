@@ -17,5 +17,5 @@ If you are developing a production application, we recommend using TypeScript wi
 
 
 - Email: admin@medicore.com
-- Password: AdminDemo@2026 
+<!-- - Password: AdminDemo@2026  -->
   Changed password : Admin@2026

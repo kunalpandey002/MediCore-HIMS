@@ -151,21 +151,25 @@ function AppRoutes() {
         <Route path="/admissions" element={<Admissions />} />
         <Route path="/admissions/add" element={<AddAdmission />} />
         <Route path="/admissions/:id" element={<AdmissionDetails />} />
-       <Route path="/beds" element={<Beds />} />
-       <Route path="/billing" element={<Billing />} />
-<Route path="/billing/add" element={<AddBill />} />
-<Route path="/billing/:id" element={<Invoice />} />
+        <Route path="/beds" element={<Beds />} />
+        <Route path="/billing" element={<Billing />} />
+        <Route path="/billing/add" element={<AddBill />} />
+        <Route path="/billing/:id" element={<Invoice />} />
 
-<Route path="/payments" element={<Payments />} />
-<Route path="/payments/add" element={<AddPayment />} />
-       <Route path="/reports" element={<Reports />} />
+        <Route path="/payments" element={<Payments />} />
+        <Route path="/payments/add" element={<AddPayment />} />
+        <Route path="/reports" element={<Reports />} />
 
-      <Route path="/discharge" element={<Discharge />} />
-<Route path="/discharge/add" element={<AddDischarge />} />
-<Route path="/discharge/:id" element={<DischargeDetails />} />
+        <Route path="/discharge" element={<Discharge />} />
+        <Route path="/discharge/add" element={<AddDischarge />} />
+        <Route path="/discharge/:id" element={<DischargeDetails />} />
+        {/* Discharge - Plural URL Support */}
+        <Route path="/discharges" element={<Discharge />} />
+        <Route path="/discharges/add" element={<AddDischarge />} />
+        <Route path="/discharges/:id" element={<DischargeDetails />} />
 
 
-       <Route path="/settings" element={<Settings />} />
+        <Route path="/settings" element={<Settings />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

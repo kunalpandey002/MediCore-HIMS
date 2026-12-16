@@ -8,7 +8,13 @@ import LoadingScreen from "./components/common/LoadingScreen";
 import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const { user, authActionLoading, finishAuthTransition } = useAuth();
+  const {
+    loading,
+    user,
+    authActionLoading,
+    finishAuthTransition
+  } = useAuth();
+
   const location = useLocation();
 
   useEffect(() => {
@@ -30,9 +36,11 @@ function App() {
     <>
       <MedicalBackground />
 
-      <AppRoutes />
-
-      {authActionLoading && <LoadingScreen />}
+      {loading ? (
+        <LoadingScreen />
+      ) : (
+        <AppRoutes />
+      )}
     </>
   );
 }

@@ -663,3 +663,40 @@
     font-size: 24px;
   }
 }
+/* Edit Appointment - Save Changes Button */
+
+.appointment-form-footer .appointment-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 45px;
+  padding: 12px 22px;
+  border: 1px solid rgba(100, 190, 255, 0.4);
+  border-radius: 10px;
+  background: linear-gradient(120deg, #159f9f, #247fc5);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 24px rgba(23, 150, 190, 0.2);
+}
+
+.appointment-form-footer .appointment-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(23, 150, 190, 0.3);
+}
+
+.appointment-form-footer .appointment-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 650px) {
+  .appointment-form-footer .appointment-submit-btn {
+    width: 100%;
+  }
+}
